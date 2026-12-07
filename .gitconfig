@@ -1,0 +1,5 @@
+[user]
+	name = MrSnakeDoc
+	email = 88565442+MrSnakeDoc@users.noreply.github.com
+[include]
+    path = ~/.config/git/private.conf
