@@ -1,13 +1,17 @@
 keybinds clear-defaults=true {
     normal {
-        bind "Ctrl b" { SwitchToMode "tmux"; }
+        bind "Ctrl b" {
+            SwitchToMode "tmux"
+        }
     }
 
     tmux {
         bind "a" {
+            SwitchToMode "normal"
             Detach
         }
-        // Ctrl+B h/j/k/l: enter persistent pane-focus mode
+
+        // Persistent pane navigation
         bind "h" {
             MoveFocus "Left"
         }
@@ -24,98 +28,89 @@ keybinds clear-defaults=true {
             MoveFocus "Right"
         }
 
-        // Ctrl+B r: split right
+        // Split right
         bind "r" {
             NewPane "Right"
             SwitchToMode "normal"
         }
 
-        // Ctrl+B d: split down
+        // Split down
         bind "d" {
             NewPane "Down"
             SwitchToMode "normal"
         }
 
-        // Ctrl+B f: show/create floating pane
+        // Toggle floating panes
         bind "f" {
             ToggleFloatingPanes
             SwitchToMode "normal"
         }
 
-        // Ctrl+B s: resize mode
+        // Enter resize mode
         bind "s" {
             SwitchToMode "resize"
         }
 
-        // Ctrl+B t: enter tab commands
+        // Enter tab mode
         bind "t" {
             SwitchToMode "tab"
         }
 
-        // Ctrl+B Ctrl+B: send Ctrl+B to the application
+        // Forward Ctrl+B to the application
         bind "Ctrl b" {
             Write 2
             SwitchToMode "normal"
         }
 
-        // Escape from leader mode
         bind "Esc" {
             SwitchToMode "normal"
         }
     }
 
     resize {
-      bind "h" {
-        Resize "Left"
-      }
+        bind "h" {
+            Resize "Left"
+        }
 
-      bind "j" {
-        Resize "Down"
-      }
+        bind "j" {
+            Resize "Down"
+        }
 
-      bind "k" {
-        Resize "Up"
-      }
+        bind "k" {
+            Resize "Up"
+        }
 
-      bind "l" {
-        Resize "Right"
-      }
+        bind "l" {
+            Resize "Right"
+        }
 
-      bind "Esc" "Enter" {
-          SwitchToMode "normal"
-      }
+        bind "Esc" "Enter" {
+            SwitchToMode "normal"
+        }
     }
 
     tab {
-        // Ctrl+B t n: new tab
         bind "n" {
             NewTab
             SwitchToMode "normal"
         }
 
-        // Ctrl+B t + arrows: change tab
-        bind "Left" {
+        bind "Left" "h" {
             GoToPreviousTab
             SwitchToMode "normal"
         }
 
-        bind "Right" {
-            GoToNextTab
-            SwitchToMode "normal"
-        }
-
-        // Optional Vim-style equivalents
-        bind "h" {
-            GoToPreviousTab
-            SwitchToMode "normal"
-        }
-
-        bind "l" {
+        bind "Right" "l" {
             GoToNextTab
             SwitchToMode "normal"
         }
 
         bind "Esc" {
+            SwitchToMode "normal"
+        }
+
+        bind "w" {
+            CloseTab
             SwitchToMode "normal"
         }
     }
@@ -185,7 +180,7 @@ default_mode "normal"
 // The name of the default layout to load on startup
 // Default: "default"
 // 
-// default_layout "compact"
+default_layout "minimal"
  
 // The folder in which Zellij will look for layouts
 // (Requires restart)

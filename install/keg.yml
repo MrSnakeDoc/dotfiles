@@ -14,6 +14,7 @@ packages:
     - command: starship
     - command: tldr
       binary: tlrc
+    - command: tmux
     - command: zellij
     - command: zoxide
     - command: zsh-autosuggestions
