@@ -1,25 +1,26 @@
+---
 packages:
     - command: atuin
     - command: bat
-    - command: btop
-    - command: curlie
     - command: eza
     - command: fd
     - command: fzf
     - command: neovim
-    - command: rdap
-      binary: icann-rdap
+    - command: node@24
     - command: rg
       binary: ripgrep
     - command: starship
     - command: tldr
       binary: tlrc
-    - command: tmux
+    - command: yamllint
+    - command: yaml-language-server
     - command: zellij
     - command: zoxide
     - command: zsh-autosuggestions
     - command: zsh-syntax-highlighting
     - command: ansible
+      optional: true
+    - command: btop
       optional: true
     - command: croc
       optional: true
@@ -43,11 +44,8 @@ packages:
       optional: true
     - command: minio-mc
       optional: true
-    - command: node@24
-      optional: true
-    - command: yaml-language-server
-      optional: true
-    - command: yamllint
+    - command: rdap
+      binary: icann-rdap
       optional: true
     - command: ykman
       optional: true
