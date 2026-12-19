@@ -238,10 +238,126 @@ map("n", "<leader>yr", function()
   vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('"' .. reg, true, false, true), "n", false)
 end, { desc = "Use next auto register" })
 
+-- Buffers
 map("n", "<leader>ba", function()
   Snacks.bufdelete.all()
 end, { desc = "Delete All Buffers" })
 
+map("n", "<leader>bf", function()
+  Snacks.picker.explorer({
+    cwd = vim.fn.getcwd(),
+    auto_close = true,
+    hidden = true,
+    ignored = true,
+    layout = {
+      preset = "default",
+      preview = true,
+    },
+  })
+end, { desc = "Open file" })
+
+map("n", "<leader>bn", function()
+  vim.cmd.enew()
+end, { desc = "New buffer" })
+
+map("n", "<leader>bs", function()
+  local buf = vim.api.nvim_get_current_buf()
+  local name = vim.api.nvim_buf_get_name(buf)
+
+  Snacks.picker.explorer({
+    title = "Save as",
+    cwd = name ~= "" and vim.fs.dirname(name) or vim.fn.getcwd(),
+    hidden = true,
+    ignored = true,
+    layout = {
+      preset = "default",
+      preview = true,
+    },
+    actions = {
+      save_as = function(picker, item)
+        local dir = picker:cwd()
+
+        if item and item.file then
+          dir = item.dir and item.file or vim.fs.dirname(item.file)
+        end
+
+        picker:close()
+
+        vim.schedule(function()
+          Snacks.input({
+            prompt = "Filename",
+            default = name ~= "" and vim.fs.basename(name) or "",
+          }, function(filename)
+            if not filename or vim.trim(filename) == "" then
+              return
+            end
+
+            if not vim.api.nvim_buf_is_valid(buf) then
+              return
+            end
+
+            local path = vim.fs.normalize(vim.fs.joinpath(dir, filename))
+
+            -- Prevent accidental file overwrites
+            if path ~= name and vim.uv.fs_stat(path) then
+              vim.notify("Destination already exists: " .. path, vim.log.levels.ERROR)
+              return
+            end
+
+            -- Rename and save the original buffer
+            vim.api.nvim_buf_call(buf, function()
+              if path ~= name then
+                vim.api.nvim_buf_set_name(buf, path)
+              end
+
+              vim.cmd.write()
+            end)
+          end)
+        end)
+      end,
+    },
+    win = {
+      input = {
+        keys = {
+          ["<C-s>"] = { "save_as", mode = { "n", "i" } },
+        },
+      },
+      list = {
+        keys = {
+          ["<C-s>"] = "save_as",
+        },
+      },
+    },
+  })
+end, { desc = "Save buffer as" })
+
+-- File delete
+map("n", "<leader>fd", function()
+  Snacks.picker.explorer({
+    title = "Delete file",
+    cwd = vim.fn.getcwd(),
+    hidden = true,
+    ignored = true,
+    layout = {
+      preset = "default",
+      preview = true,
+    },
+    win = {
+      input = {
+        keys = {
+          ["<CR>"] = { "explorer_del", mode = { "n", "i" } },
+        },
+      },
+      list = {
+        keys = {
+          ["<CR>"] = "explorer_del",
+        },
+      },
+    },
+  })
+end, { desc = "Delete file" })
+
+-- Themes
 map("n", "<leader>ut", function()
   Snacks.picker.colorschemes()
 end, { desc = "Colorschemes" })

@@ -11,13 +11,17 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
     end
 
     -- Ignore special buffers
-    local buftype = vim.bo[buf].buftype
-    if buftype ~= "" then
+    if vim.bo[buf].buftype ~= "" then
       return
     end
 
-    -- Ignore non-file buffers
-    if vim.bo[buf].modifiable == false or vim.bo[buf].readonly then
+    -- Ignore unnamed buffers
+    if vim.api.nvim_buf_get_name(buf) == "" then
+      return
+    end
+
+    -- Ignore non-writable buffers
+    if not vim.bo[buf].modifiable or vim.bo[buf].readonly then
       return
     end
 
@@ -33,7 +37,9 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
       lsp_fallback = false,
     })
 
-    -- Save
-    vim.cmd("silent write")
+    -- Save buffer
+    vim.api.nvim_buf_call(buf, function()
+      vim.cmd("silent write")
+    end)
   end,
 })
