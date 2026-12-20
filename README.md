@@ -49,7 +49,7 @@ This repository centralizes shell configuration, command aliases, terminal tools
 Clone the repository and enter its directory:
 
 ```bash
-git clone https://github.com/kerstone/dotfiles.git ~/dotfiles
+git clone https://github.com/MrSnakeDoc/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 
@@ -71,7 +71,7 @@ Install the packages listed in `install/keg.yml` with Keg if it is available:
 keg install
 ```
 
-> To install Keg you can go to the [repository](https://github.com/kerstone/keg.git) and follow the procedure.
+> To install Keg you can go to the [repository](https://github.com/MrSnakeDoc/keg.git) and follow the procedure.
 
 Start a new Zsh session after installation:
 
