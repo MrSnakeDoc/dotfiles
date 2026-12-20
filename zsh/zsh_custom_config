@@ -15,11 +15,17 @@ compdir=$HOME/.zsh/completion
 
 # Clean and deduplicate PATH
 typeset -U PATH path
+
+valid_components=()
+
 for component in "${path_components[@]}"; do
     if_dir "$component" && {
-        path+=("$component")
+        valid_components+=("$component")
     }
 done
+
+path=("${valid_components[@]}" "${path[@]}")
+export PATH
 
 # enable syntax highlighting
 fpath=($compdir $fpath)
