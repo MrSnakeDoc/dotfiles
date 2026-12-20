@@ -5,8 +5,8 @@
 path_components=(
     "$HOME/dotfiles/scripts"
     "$HOME/.local/bin"
-    "/home/linuxbrew/.linuxbrew/bin"
     "/home/linuxbrew/.linuxbrew/opt/node@24/bin"
+    "/home/linuxbrew/.linuxbrew/bin"
     "$HOME/go/bin"
     "$HOME/.atuin/bin"
 )
