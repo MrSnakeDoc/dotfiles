@@ -53,13 +53,17 @@ alias nv='nvim'
 
 # Fedora Upgrade
 alias fedup='sudo dnf upgrade --refresh -y'
-alias feddl='sudo dnf system-upgrade download --releasever='
-feddlx() {
-  if [ -z "$1" ]; then 
-    echo "Usage: feddlx <releasever>" 
-    exit 1
+feddl() {
+  if [ -z "$1" ]; then
+    echo "Usage: feddl <releasever>"
+    return 1
   fi
-  sudo dnf system-upgrade download --refresh --allowerasing --setopt=protected_packages= --releasever="$1" || { echo "Download for release $1 failed"; return 1; }
+
+  sudo dnf system-upgrade download --refresh --releasever="$1" || {
+    echo "Download for release $1 failed"
+    return 1
+  }
+
   echo "Download succeeded — run 'sudo dnf system-upgrade reboot' to start the upgrade."
 }
 alias fednow='sudo dnf system-upgrade reboot'
