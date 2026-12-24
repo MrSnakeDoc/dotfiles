@@ -16,4 +16,5 @@ export GOTMPDIR=$HOME/.cache/go/tmp
 export GOCACHE=$HOME/.cache/go/build
 export GOMODCACHE=$HOME/.cache/go/mod
 # Editor
-export EDITOR="${EDITOR:-nvim}"
+export EDITOR=nvim
+export VISUAL="$EDITOR"

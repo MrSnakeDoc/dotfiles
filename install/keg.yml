@@ -1,4 +1,3 @@
----
 packages:
     - command: atuin
     - command: bat
@@ -12,8 +11,8 @@ packages:
     - command: starship
     - command: tldr
       binary: tlrc
-    - command: yamllint
     - command: yaml-language-server
+    - command: yamllint
     - command: zellij
     - command: zoxide
     - command: zsh-autosuggestions
