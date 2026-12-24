@@ -3,6 +3,8 @@
 -- Add any additional options here
 --
 vim.opt.clipboard = "unnamedplus"
+
 require("config.osc52")
+
 vim.opt.whichwrap:append("<,>,[,],h,l")
 vim.opt.conceallevel = 0
